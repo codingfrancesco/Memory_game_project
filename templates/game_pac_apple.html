@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac Apple - GameHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/games.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎮 GameHub</h1>
+            <nav>
+                <a href="/" class="nav-link">Home</a>
+                <a href="/games" class="nav-link">All Games</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🍎 Pac Apple</h1>
+            <a href="/games" class="btn btn-back">← Back to Games</a>
+        </div>
+
+        <div class="game-content">
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Lives:</span>
+                    <span class="stat-value" id="lives">❤️❤️❤️</span>
+                </div>
+            </div>
+
+            <div class="pac-instructions">
+                <p>Use <strong>Arrow Keys</strong> or <strong>Mouse</strong> to move and collect apples 🍎</p>
+                <p>Avoid the enemies! 👻</p>
+            </div>
+
+            <canvas id="pacCanvas" width="600" height="400" class="game-canvas"></canvas>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="startBtn">Start Game</button>
+                <button class="btn btn-primary" id="resetBtn">Reset</button>
+                <a href="/games" class="btn btn-secondary">Back to Games</a>
+            </div>
+        </div>
+
+        <div class="game-over-modal hidden" id="gameOverModal">
+            <div class="modal-content">
+                <h2 id="resultText">Game Over!</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                <a href="/games" class="btn btn-secondary">Back to Games</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/games/pac-apple.js') }}"></script>
+</body>
+</html>

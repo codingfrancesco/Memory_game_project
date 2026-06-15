@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Games - GameHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/games.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎮 GameHub</h1>
+            <nav>
+                <a href="/" class="nav-link">Home</a>
+                <a href="/games" class="nav-link active">All Games</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>All Games</h1>
+        <p class="subtitle">Choose a game and start playing</p>
+
+        <div class="games-grid">
+            {% for game in games %}
+            <div class="game-card">
+                <div class="game-emoji">{{ game.emoji }}</div>
+                <h2>{{ game.name }}</h2>
+                <p class="description">{{ game.description }}</p>
+                <div class="difficulty">
+                    <span class="badge badge-{{ game.difficulty.lower() }}">{{ game.difficulty }}</span>
+                </div>
+                <a href="{{ game.url }}" class="btn btn-primary">Play Game</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="coming-soon">
+            <h2>🎮 More Games Coming Soon</h2>
+            <p>We're working on more exciting games. Check back later!</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 GameHub. All rights reserved.</p>
+    </footer>
+</body>
+</html>

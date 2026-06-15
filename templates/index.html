@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Memory Game</h1>
+        
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">Moves:</span>
+                <span class="stat-value" id="moves">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Matches:</span>
+                <span class="stat-value" id="matches">0/12</span>
+            </div>
+        </div>
+        
+        <div class="game-board" id="gameBoard"></div>
+        
+        <button class="btn-reset" id="resetBtn">New Game</button>
+        
+        <div class="win-modal hidden" id="winModal">
+            <div class="modal-content">
+                <h2>🎉 You Won! 🎉</h2>
+                <p id="finalStats"></p>
+                <button class="btn-reset" id="playAgainBtn">Play Again</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

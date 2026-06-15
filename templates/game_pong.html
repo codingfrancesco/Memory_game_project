@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping Pong - GameHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/games.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎮 GameHub</h1>
+            <nav>
+                <a href="/" class="nav-link">Home</a>
+                <a href="/games" class="nav-link">All Games</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🏓 Ping Pong</h1>
+            <a href="/games" class="btn btn-back">← Back to Games</a>
+        </div>
+
+        <div class="game-content">
+            <div class="pong-score">
+                <div class="player-score">
+                    <h2>You</h2>
+                    <p id="playerScore">0</p>
+                </div>
+                <div class="ai-score">
+                    <h2>AI</h2>
+                    <p id="aiScore">0</p>
+                </div>
+            </div>
+
+            <div class="pong-instructions">
+                <p>Move your paddle with <strong>Mouse</strong> or <strong>Arrow Keys</strong></p>
+                <p>First to 5 points wins!</p>
+            </div>
+
+            <canvas id="pongCanvas" width="800" height="400" class="game-canvas"></canvas>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="startBtn">Start Game</button>
+                <button class="btn btn-primary" id="resetBtn">Reset</button>
+                <a href="/games" class="btn btn-secondary">Back to Games</a>
+            </div>
+        </div>
+
+        <div class="game-over-modal hidden" id="gameOverModal">
+            <div class="modal-content">
+                <h2 id="winnerText">Game Over!</h2>
+                <p>You: <span id="finalPlayerScore">0</span> - AI: <span id="finalAiScore">0</span></p>
+                <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                <a href="/games" class="btn btn-secondary">Back to Games</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/games/pong.js') }}"></script>
+</body>
+</html>
